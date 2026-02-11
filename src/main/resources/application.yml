@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: spring-actuator-prometheus
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus, health, info # 暴露 Prometheus 端点及其他常用端点
+  metrics:
+    export:
+      prometheus:
+        enabled: true # 启用 Prometheus 指标导出
+        step: 10s # 指标采集间隔，默认为 1 分钟，可调整以提高精度
+    tags:
+      application: ${spring.application.name} # 添加全局标签，便于区分应用
